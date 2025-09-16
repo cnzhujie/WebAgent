@@ -18,11 +18,47 @@ ROOT_RESOURCE = os.path.join(os.path.dirname(__file__), 'resource')
 
 
 def init_dev_search_agent_service(name: str = 'SEARCH', port: int = 8002, desc: str = '初版', reasoning: bool = True, max_llm_calls: int = 20, tools = ['search', 'visit'], addtional_agent = None):
+    # llm_cfg = TextChatAtOAI({
+    #     'model': '/data/models/Kimi-K2-Instruct-0905',
+    #     'model_type': 'oai',
+    #     'model_server': f'http://180.184.32.250:80/v1',
+    #     'api_key': 'EMPTY',
+    #     'generate_cfg': {
+    #         'fncall_prompt_type': 'nous',
+    #         'temperature': 0.6,
+    #         'top_p': 0.95,
+    #         'top_k': -1,
+    #         'repetition_penalty': 1.1,
+    #         'max_tokens': 32768,
+    #         'stream_options': {
+    #             'include_usage': True,
+    #         },
+    #         'timeout': 3000
+    #     },
+    # })
+    # llm_cfg = TextChatAtOAI({
+    #     'model': '/data/models/Qwen3-235B-A22B-FP8',
+    #     'model_type': 'oai',
+    #     'model_server': f'http://115.190.134.104:80/v1',
+    #     'api_key': 'EMPTY',
+    #     'generate_cfg': {
+    #         'fncall_prompt_type': 'nous',
+    #         'temperature': 0.6,
+    #         'top_p': 0.95,
+    #         'top_k': -1,
+    #         'repetition_penalty': 1.1,
+    #         'max_tokens': 32768,
+    #         'stream_options': {
+    #             'include_usage': True,
+    #         },
+    #         'timeout': 3000
+    #     },
+    # })
     llm_cfg = TextChatAtOAI({
-        'model': '',
+        'model': 'ep-20250915191851-2zzqp',
         'model_type': 'oai',
-        'model_server': f'http://127.0.0.1:{port}/v1',
-        'api_key': 'EMPTY',
+        'model_server': f'https://ark-cn-beijing.bytedance.net/api/v3',
+        'api_key': 'd1ee0f26-d409-4370-ab1f-04b6a17209bc',
         'generate_cfg': {
             'fncall_prompt_type': 'nous',
             'temperature': 0.6,

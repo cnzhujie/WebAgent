@@ -82,8 +82,9 @@ class SearchAgent(Assistant):
                 used_any_tool = False
                 for out in output:
                     use_tool, tool_name, tool_args, _ = self._detect_tool(out)
-                    logger.info(f"{self.name} use_tool: {use_tool}, tool_name: {tool_name}, tool_args: {tool_args}")
+                    # logger.info(f"{self.name} use_tool: {use_tool}, tool_name: {tool_name}, tool_args: {tool_args}")
                     if use_tool:
+                        logger.info(f"{self.name} use_tool: {use_tool}, tool_name: {tool_name}, tool_args: {tool_args}")
                         tool_result = self._call_tool(tool_name, tool_args, messages=messages, **kwargs)
                         fn_msg = Message(
                             role=FUNCTION,

@@ -113,7 +113,7 @@ class TextChatAtOAI(BaseFnCallModel):
                             }
                             function_json = json.dumps(function_call, ensure_ascii=False)
                             yield [Message(role=ASSISTANT, content=f'<tool_call>{function_json}</tool_call>')]
-                    logger.info(f'delta_stream message chunk: {chunk}')
+                    # logger.info(f'delta_stream message chunk: {chunk}')
             else:
                 full_response = ''
                 full_reasoning_content = ''
@@ -140,7 +140,7 @@ class TextChatAtOAI(BaseFnCallModel):
                             logger.info(json.dumps(function_call, ensure_ascii=False, indent=4))
                             full_response += f'<tool_call>{function_json}</tool_call>'
                         yield [Message(role=ASSISTANT, content=full_response, reasoning_content=full_reasoning_content)]
-                    logger.info(f'message chunk: {chunk}')
+                    # logger.info(f'message chunk: {chunk}')
         except OpenAIError as ex:
             raise ModelServiceError(exception=ex)
 
