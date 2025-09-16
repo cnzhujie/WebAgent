@@ -171,3 +171,6 @@ output
 *.jsonl
 
 src/results/
+
+**/__pycache__/
+*.pyc
